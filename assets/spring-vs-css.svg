@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Analytical spring vs CSS transition mid-flight interruption">
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .grid { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
+      .axis { stroke: rgba(255,255,255,0.18); stroke-width: 1; stroke-dasharray: 4 4; }
+      .label { fill: #a1a8b6; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 12px; }
+      .title { fill: #f3f5f8; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 13px; font-weight: 600; }
+      .mono { fill: #868c98; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .spring { fill: none; stroke: #3b82f6; stroke-width: 2.8; stroke-linecap: round; }
+      .css { fill: none; stroke: #f59e0b; stroke-width: 2.2; stroke-dasharray: 6 4; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="760" height="250" rx="14" />
+  <line class="grid" x1="48" y1="54" x2="720" y2="54" />
+  <line class="grid" x1="48" y1="128" x2="720" y2="128" />
+  <line class="grid" x1="48" y1="202" x2="720" y2="202" />
+  <line class="axis" x1="252" y1="36" x2="252" y2="214" />
+
+  <text class="title" x="48" y="30">Mid-Flight Retargeting (position over time)</text>
+  <circle cx="485" cy="26" r="4.5" fill="#3b82f6" />
+  <text class="label" x="496" y="30">tactile-spring (velocity preserved)</text>
+  <circle cx="688" cy="26" r="4.5" fill="#f59e0b" />
+  <text class="label" x="699" y="30">CSS</text>
+
+  <text class="mono" x="14" y="58">1.0</text>
+  <text class="mono" x="14" y="132">0.5</text>
+  <text class="mono" x="14" y="206">0.0</text>
+  <text class="mono" x="218" y="232">retarget → 0</text>
+
+  <!-- CSS curve: abrupt sharp corner at x=252 as velocity resets to 0 -->
+  <path class="css" d="M 48 202 C 110 202, 165 110, 252 104 L 252 104 C 320 104, 385 196, 515 202 L 720 202" />
+
+  <!-- Analytical spring: smooth C1-continuous turnaround with momentum carry-through -->
+  <path class="spring" d="M 48 202 C 105 202, 175 135, 252 104 C 288 89, 310 88, 336 112 C 380 152, 428 214, 488 209 C 538 205, 578 200, 628 202 L 720 202" />
+
+  <circle cx="252" cy="104" r="5" fill="#0e1014" stroke="#f3f5f8" stroke-width="2" />
+</svg>
